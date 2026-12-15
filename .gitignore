@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+metrics*.jsonl
+loadgen_out.json
+results/raw/
+out.docx
+node_modules/
+REMAINING_WORK.md
