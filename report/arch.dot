@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#eef4f8", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+lg [label="Load generator\n(loadgen.py)\n2,000 simulated students\non many source IPs"];
+subgraph cluster_s { label="Exam server process"; fontname="Helvetica"; style="rounded"; color="#2a6f97";
+ acc [label="Listener\nlisten(backlog=4096)"];
+ lim [label="limits.py\nconn cap, in-flight cap,\nper-IP (pre-login),\nper-session limits"];
+ cm [label="V1: one thread per connection\nor\nV3: asyncio event loop", fillcolor="#fff3e6"];
+ core [label="session.py\nLOGIN / RESUME / SAVE /\nSUBMIT / HEARTBEAT logic,\nidempotency"];
+ st [label="store.py\nsingle writer thread\ngroup commit"];
+ met [label="metrics.py\nJSON lines every 1 s"];
+}
+db [label="SQLite (WAL,\nsynchronous=FULL)", shape=cylinder, fillcolor="#eaf2e3"];
+lg -> acc [label="TCP, length-prefixed JSON"]; acc -> lim -> cm -> core -> st -> db; core -> met [style=dashed]; st -> core [label="Future done\n= ACK allowed", style=dashed];
+}

@@ -1,0 +1,7 @@
+digraph S { rankdir=LR; node [shape=ellipse, style=filled, fillcolor="#eef4f8", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+start [shape=point]; C [label="CONNECTED\n(not logged in)"]; A [label="AUTHENTICATED"]; S [label="SUBMITTED"]; X [label="CLOSED", fillcolor="#f6e3e3"];
+start -> C [label="accept"]; C -> A [label="LOGIN ok /\nRESUME ok"]; C -> X [label="no message in 15 s\nor limit hit"];
+A -> A [label="SAVE, HEARTBEAT,\nGET_PAPER"]; A -> S [label="SUBMIT ok"]; S -> S [label="repeat SUBMIT\n(ACK, dup=true)"];
+A -> X [label="idle 75 s / half message 10 s /\nkeep-alive fails / peer closes"]; S -> X [label="client closes"];
+X -> C [label="client reconnects\n(backoff + jitter)", style=dashed];
+}
